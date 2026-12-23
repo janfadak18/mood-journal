@@ -584,6 +584,7 @@ function start() {
 $('#open-support').addEventListener('click', () => $('#support').showModal());
 $('#message-support').addEventListener('click', () => $('#support').showModal());
 $('#close-support').addEventListener('click', () => $('#support').close());
+$('#close-privacy').addEventListener('click', () => $('#privacy').close());
 
 try {
   start();

@@ -1,6 +1,6 @@
 // SETTINGS: the screen for reminders, backup and restore.
 import { load, store } from './storage.js';
-import { make, button, dateText, daysBetween, shortDate } from './helpers.js';
+import { make, button, privacyButton, dateText, daysBetween, shortDate } from './helpers.js';
 import { reminderFile } from './reminders.js';
 import { currentLogin } from './cloud.js';
 import { accountCard } from './account.js';
@@ -16,7 +16,7 @@ export function setUpSettings(options) {
 }
 
 export function drawSettings() {
-  box.replaceChildren(accountCard(), reminderCard(), backupCard(), restoreCard());
+  box.replaceChildren(accountCard(), reminderCard(), backupCard(), restoreCard(), privacyButton());
 }
 
 // ---------- Reminders ----------

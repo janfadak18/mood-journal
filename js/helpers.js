@@ -8,6 +8,13 @@ export function make(tag, text = '', className = '') {
   return element;
 }
 
+// Opens the privacy page, which is written in index.html.
+export const privacyButton = () => button('How your privacy works', () => {
+  const page = document.querySelector('#privacy');
+  page.showModal();
+  page.scrollTop = 0;
+}, 'quiet wide');
+
 export function button(text, onClick, className = '') {
   const element = make('button', text, className);
   element.type = 'button';

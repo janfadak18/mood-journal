@@ -2,7 +2,7 @@
 // so the app opens without internet. It never touches your journal entries.
 
 // Change this number every time you publish. That's how phones know there's an update.
-const VERSION = 2;
+const VERSION = 3;
 
 const PREFIX = 'mood-journal-';
 const CACHE = PREFIX + VERSION;
