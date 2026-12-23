@@ -38,6 +38,29 @@ export const daysBetween = (from, to) => Math.round((asDate(to) - asDate(from)) 
 export const shortDate = (text, weekday = false) =>
   asDate(text).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', ...(weekday && { weekday: 'short' }) });
 
-// Low moods are blue, middle moods are pale and high moods are gold.
-const MOOD_COLOURS = ['#7fa6da', '#96b5df', '#adc5e4', '#c4d5e9', '#dbe3ea', '#f0e6cd', '#f1dda9', '#f1d486', '#f2cb67', '#f2c14e'];
+// ---------- Pebbles: the little mood faces ----------
+
+// Low moods are lilac and blue, middle moods are green and high moods are peach.
+const MOOD_COLOURS = ['#a9a4e0', '#b4b3e6', '#bcc3ea', '#bdd3e6', '#bfe0d8', '#cfe6c0', '#e6e6a8', '#f8dc92', '#fbc98a', '#fcb58c'];
 export const moodColour = (mood) => MOOD_COLOURS[mood - 1];
+
+// SVG describes a picture as shapes at x and y positions.
+export function shape(name, attributes, text = '') {
+  const element = document.createElementNS('http://www.w3.org/2000/svg', name);
+  for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+  element.textContent = text;
+  return element;
+}
+
+// The mouth is one curve. Its corners rise and its middle drops as the mood gets better.
+export function face(mood) {
+  const smile = mood - 5.5; // below zero is a frown
+  const corners = 20.5 - smile * 0.6;
+  const svg = shape('svg', { viewBox: '0 0 32 32', class: 'face', 'aria-hidden': 'true' });
+  svg.append(
+    shape('circle', { cx: 16, cy: 16, r: 15.5, fill: moodColour(mood) }),
+    shape('circle', { cx: 11, cy: 13, r: 1.7, class: 'eye' }),
+    shape('circle', { cx: 21, cy: 13, r: 1.7, class: 'eye' }),
+    shape('path', { d: `M10 ${corners}Q16 ${20.5 + smile * 1.4} 22 ${corners}`, class: 'mouth' }));
+  return svg;
+}

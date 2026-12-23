@@ -14,8 +14,8 @@
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
   <meta name="apple-mobile-web-app-title" content="Journal">
-  <meta name="theme-color" content="#eff2f6" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#131a25" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fdf3f1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#2a1c26" media="(prefers-color-scheme: dark)">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -96,11 +96,26 @@
   </div>
 
   <nav aria-label="Main">
-    <button type="button" data-screen="journal">Check in</button>
-    <button type="button" data-screen="calendar">Calendar</button>
-    <button type="button" data-screen="trends">Trends</button>
-    <button type="button" data-screen="meditate">Meditate</button>
-    <button type="button" data-screen="history">Entries</button>
+    <button type="button" data-screen="journal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5q3.5 3.5 7 0M9 9.5h.01M15 9.5h.01"/></svg>
+      Check in
+    </button>
+    <button type="button" data-screen="calendar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10.5h17M8 2.8V6M16 2.8V6"/></svg>
+      Calendar
+    </button>
+    <button type="button" data-screen="trends">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6M12 20V5M19 20v-9"/></svg>
+      Trends
+    </button>
+    <button type="button" data-screen="meditate">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19c-4-2.5-5-8 0-14 5 6 4 11.500 0 14ZM12 19c-4.500.8-8.500-1.500-9.500-7 2.500-.2 4.500.5 6 1.800M12 19c4.500.8 8.500-1.500 9.500-7-2.500-.2-4.500.5-6 1.800"/></svg>
+      Meditate
+    </button>
+    <button type="button" data-screen="history">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/></svg>
+      Entries
+    </button>
   </nav>
 
   <dialog id="support" aria-labelledby="support-title">

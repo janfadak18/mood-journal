@@ -1,16 +1,9 @@
 // CHARTS: draws with SVG, a way of describing pictures as shapes at x and y positions.
-import { make, addDays, daysBetween, shortDate } from './helpers.js';
+import { make, addDays, daysBetween, face, shape, shortDate } from './helpers.js';
 import { oneDecimal } from './stats.js';
 
 const HEIGHT = 190;
 const EDGE = { left: 26, right: 8, top: 12, bottom: 26 };
-
-function shape(name, attributes, text = '') {
-  const element = document.createElementNS('http://www.w3.org/2000/svg', name);
-  for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
-  element.textContent = text;
-  return element;
-}
 
 // The shared frame: faint lines across, mood numbers at the side, dates below.
 function frame(width, from, weeks, lowest) {
@@ -64,7 +57,7 @@ export function moodLine(days, from, weeks, width) {
   const { svg, x, y } = frame(width, from, weeks, 1);
   const points = days.map((d) => {
     const day = daysBetween(from, d.date);
-    return { day, x: x(day + 0.5), y: y(d.mood), text: `${shortDate(d.date, true)}: mood ${oneDecimal(d.mood)}` };
+    return { day, x: x(day + 0.5), y: y(d.mood), mood: Math.round(d.mood), text: `${shortDate(d.date, true)}: mood ${oneDecimal(d.mood)}` };
   });
 
   // Only join days that are next to each other. A gap means no check-in,
@@ -78,13 +71,14 @@ export function moodLine(days, from, weeks, width) {
   });
 
   const guide = shape('line', { y1: EDGE.top, y2: HEIGHT - EDGE.bottom, class: 'guide' });
-  const marker = shape('circle', { r: 6, class: 'marker' });
+  const marker = shape('g', {}); // the face for the chosen day
   svg.append(guide, marker);
   return withReadout(svg, 'Mood by day', points, (p) => {
     guide.setAttribute('x1', p.x);
     guide.setAttribute('x2', p.x);
-    marker.setAttribute('cx', p.x);
-    marker.setAttribute('cy', p.y);
+    const pebble = face(p.mood);
+    for (const [key, value] of Object.entries({ x: p.x - 12, y: p.y - 12, width: 24, height: 24 })) pebble.setAttribute(key, value);
+    marker.replaceChildren(pebble);
   });
 }
 

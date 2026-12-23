@@ -1,5 +1,5 @@
 // CALENDAR: works out one month and draws it as a grid of day buttons.
-import { make, button, dateText, moodColour } from './helpers.js';
+import { make, button, dateText, face } from './helpers.js';
 import { averageMood, groupByDate, oneDecimal } from './stats.js';
 
 // month is any date in the month to draw. onPick runs when a day is tapped.
@@ -32,12 +32,11 @@ export function monthGrid(month, entries, selected, onPick) {
 
     let label = date.toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' });
     if (dayEntries.length) {
-      // A day can have several check-ins, so its colour comes from their average.
+      // A day can have several check-ins, so its face comes from their average.
       const average = averageMood(dayEntries);
       const shown = oneDecimal(average);
       b.classList.add('filled');
-      b.style.setProperty('--mood', moodColour(Math.round(average)));
-      b.append(make('small', shown));
+      b.append(face(Math.round(average)));
       label += `, mood ${shown} out of 10`;
     }
     b.setAttribute('aria-label', label);

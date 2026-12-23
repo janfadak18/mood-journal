@@ -1,6 +1,6 @@
 // JAVASCRIPT: what the app DOES.
 import { load, store } from './storage.js';
-import { make, button, dateText, timeText, asDate, addDays, shortDate, moodColour } from './helpers.js';
+import { make, button, dateText, timeText, asDate, addDays, shortDate, face } from './helpers.js';
 import { monthGrid } from './calendar.js';
 import { average, averageMood, averageSleep, between, dailyMoods, oneDecimal, symptomDays, weeklyMoods, weekStart } from './stats.js';
 import { countBars, moodLine, numbersTable, weekBars } from './charts.js';
@@ -53,13 +53,13 @@ function keepDraft() {
 function drawMoods() {
   $('#moods').replaceChildren(...Array.from({ length: 10 }, (_, i) => {
     const mood = i + 1;
-    const b = button(mood, () => {
+    const b = button('', () => {
       entry.mood = mood;
       $('#error').textContent = '';
       for (const other of $('#moods').children) other.setAttribute('aria-pressed', other === b);
       keepDraft();
     });
-    b.style.setProperty('--mood', moodColour(mood));
+    b.append(face(mood), make('span', mood));
     b.setAttribute('aria-pressed', entry.mood === mood);
     return b;
   }));
@@ -244,8 +244,8 @@ const newestFirst = (list) => [...list].reverse().sort((a, b) => (b.date + b.tim
 
 function entryCard(e) {
   const card = make('section', '', 'entry');
-  const score = make('div', e.mood, 'score');
-  score.style.setProperty('--mood', moodColour(e.mood));
+  const score = make('div', '', 'score');
+  score.append(face(e.mood), make('span', e.mood));
   score.setAttribute('role', 'img');
   score.setAttribute('aria-label', `Mood ${e.mood} out of 10`);
 

@@ -1,6 +1,6 @@
 // ACCOUNT: the login card in Settings, and deciding when to sync.
 import { load, store, remove, clearJournal, whenJournalSaved } from './storage.js';
-import { make, button, privacyButton } from './helpers.js';
+import { make, button, face, privacyButton } from './helpers.js';
 import { CloudError, changePassword, currentLogin, deleteAccount, getKeyCheck, logIn, pull, push, saveKeyCheck, signOut } from './cloud.js';
 import { handOver } from './files.js';
 import { makeCipher, makeRecoveryKey, tidyRecoveryKey } from './secret.js';
@@ -143,7 +143,9 @@ export function drawWelcomeInto(box, done) {
   without.append(make('h2', 'No account?'),
     make('p', 'You can keep your journal on this device only, and log in later from Settings if you change your mind.', 'details'),
     button('Use without an account', () => done(''), 'secondary'));
-  box.replaceChildren(make('p', 'A private place to track your mood, notice patterns and meditate.', 'welcome-intro'), login, without, privacyButton());
+  const faces = make('div', '', 'greeting');
+  faces.append(...[3, 5, 7, 10].map(face));
+  box.replaceChildren(faces, make('p', 'A private place to track your mood, notice patterns and meditate.', 'welcome-intro'), login, without, privacyButton());
 }
 
 function loginForm(loggedIn) {
