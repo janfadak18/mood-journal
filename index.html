@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<!-- HTML: WHAT is on the page. Looks live in style.css, behaviour in the js folder. -->
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <!-- A safety rule: the browser may only load from, or connect to, this app's own address. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Mood Journal</title>
+  <!-- How the app looks once it's on the Home Screen -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <meta name="apple-mobile-web-app-title" content="Journal">
+  <meta name="theme-color" content="#eff2f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131a25" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1 id="screen-title">Check in</h1>
+    <button type="button" id="open-settings" class="quiet" data-screen="settings" aria-label="Settings">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h7M17 7h3M4 17h3M13 17h7"/><circle cx="14" cy="7" r="3"/><circle cx="10" cy="17" r="3"/>
+      </svg>
+    </button>
+    <button type="button" id="open-support" class="quiet">Get support</button>
+  </header>
+
+  <main>
+    <!-- SCREEN 1: the journal form -->
+    <form id="journal" novalidate>
+      <section id="install" hidden>
+        <h2>Add this to your Home Screen first</h2>
+        <p>In Safari, tap Share, then Add to Home Screen. Open the app from there before you start, because entries saved in Safari won't move across.</p>
+      </section>
+
+      <div class="switch" role="group" aria-label="Check-in length">
+        <button type="button" data-mode="quick">Quick</button>
+        <button type="button" data-mode="full">Full</button>
+      </div>
+
+      <section>
+        <h2 id="mood-label">How is your mood?</h2>
+        <div id="moods" class="moods" role="group" aria-labelledby="mood-label"></div>
+        <div class="ends"><span>1 = very low</span><span>10 = very good</span></div>
+      </section>
+
+      <div id="full-fields">
+        <section id="emotions" class="picker"></section>
+        <section id="symptoms" class="picker"></section>
+        <section>
+          <label for="sleep">Hours of sleep last night</label>
+          <input id="sleep" type="number" inputmode="decimal" min="0" max="24" step="0.25" placeholder="e.g. 7.5">
+        </section>
+      </div>
+
+      <section>
+        <label for="notes">Notes</label>
+        <textarea id="notes" rows="5" placeholder="Anything you'd like to remember"></textarea>
+      </section>
+
+      <section class="when">
+        <div><label for="date">Date</label><input id="date" type="date"></div>
+        <div><label for="time">Time</label><input id="time" type="time"></div>
+      </section>
+
+      <p id="error" class="error" role="alert"></p>
+      <button type="submit" id="save" class="primary">Save check-in</button>
+      <button type="button" id="cancel-edit" class="quiet wide" hidden>Cancel changes</button>
+    </form>
+
+    <!-- SCREEN 2: saved entries -->
+    <div id="history" hidden></div>
+
+    <!-- SCREEN 3: calendar -->
+    <div id="calendar" hidden></div>
+
+    <!-- SCREEN 4: dashboard -->
+    <div id="trends" hidden></div>
+
+    <!-- SCREEN 5: meditation timer -->
+    <div id="meditate" hidden></div>
+
+    <!-- SCREEN 6: reminders and backup -->
+    <div id="settings" hidden></div>
+  </main>
+
+  <div id="message" class="message" role="status" hidden>
+    <span></span><button type="button" id="message-support" class="quiet">Get support</button>
+  </div>
+
+  <nav aria-label="Main">
+    <button type="button" data-screen="journal">Check in</button>
+    <button type="button" data-screen="calendar">Calendar</button>
+    <button type="button" data-screen="trends">Trends</button>
+    <button type="button" data-screen="meditate">Meditate</button>
+    <button type="button" data-screen="history">Entries</button>
+  </nav>
+
+  <dialog id="support" aria-labelledby="support-title">
+    <h2 id="support-title">Get support</h2>
+    <p>If you or someone else is in immediate danger, call 000.</p>
+    <a class="contact urgent" href="tel:000"><strong>Emergency</strong><span>Call 000</span></a>
+    <a class="contact" href="tel:131114"><strong>Lifeline</strong><span>Call 13 11 14, 24/7 crisis support</span></a>
+    <a class="contact" href="sms:0477131114"><strong>Lifeline text</strong><span>Text 0477 13 11 14, 24/7</span></a>
+    <a class="contact" href="tel:1300659467"><strong>Suicide Call Back Service</strong><span>Call 1300 659 467, 24/7 counselling</span></a>
+    <a class="contact" href="tel:1300224636"><strong>Beyond Blue</strong><span>Call 1300 22 4636, 24/7 counselling</span></a>
+    <a class="contact" href="tel:139276"><strong>13YARN</strong><span>Call 13 92 76, support for Aboriginal and Torres Strait Islander people</span></a>
+    <button type="button" id="close-support" class="primary">Close</button>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
