@@ -21,6 +21,11 @@ const FILES = {
   '/icons/icon-180.png': ['icons/icon-180.png', 'image/png'],
   '/icons/icon-192.png': ['icons/icon-192.png', 'image/png'],
   '/icons/icon-512.png': ['icons/icon-512.png', 'image/png'],
+  '/js/account.js': ['js/account.js', 'text/javascript'],
+  '/js/cloud.js': ['js/cloud.js', 'text/javascript'],
+  '/js/sync.js': ['js/sync.js', 'text/javascript'],
+  '/js/secret.js': ['js/secret.js', 'text/javascript'],
+  '/js/files.js': ['js/files.js', 'text/javascript'],
   '/js/storage.js': ['js/storage.js', 'text/javascript'],
 };
 

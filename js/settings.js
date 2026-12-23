@@ -2,6 +2,9 @@
 import { load, store } from './storage.js';
 import { make, button, dateText, daysBetween, shortDate } from './helpers.js';
 import { reminderFile } from './reminders.js';
+import { currentLogin } from './cloud.js';
+import { accountCard } from './account.js';
+import { handOver } from './files.js';
 import { addMissing, makeBackup, readBackup } from './backup.js';
 
 const box = document.querySelector('#settings');
@@ -13,29 +16,7 @@ export function setUpSettings(options) {
 }
 
 export function drawSettings() {
-  box.replaceChildren(reminderCard(), backupCard(), restoreCard());
-}
-
-// Returns false if you closed the share menu without choosing anything.
-async function handOver(name, type, text, share) {
-  const file = new File([text], name, { type });
-  if (share && matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) {
-    try {
-      await navigator.share({ files: [file] });
-      return true;
-    } catch (error) {
-      if (error.name === 'AbortError') return false;
-      // Sharing isn't available after all, so fall through to a normal download.
-    }
-  }
-  const link = make('a');
-  link.href = URL.createObjectURL(file);
-  link.download = name;
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(link.href), 60000);
-  return true;
+  box.replaceChildren(accountCard(), reminderCard(), backupCard(), restoreCard());
 }
 
 // ---------- Reminders ----------
@@ -88,7 +69,7 @@ function backupCard() {
   const last = load('lastBackup', null);
   const card = make('section');
   card.append(make('h2', 'Backup'),
-    make('p', 'Your journal is only on this device. Save a copy somewhere safe, such as iCloud Drive.', 'details'),
+    make('p', `${currentLogin() ? 'Syncing is not a backup: a deletion syncs too.' : 'Your journal is only on this device.'} Save a copy somewhere safe, such as iCloud Drive.`, 'details'),
     make('p', last ? `Last backup: ${shortDate(last, true)}` : 'You have not made a backup yet.'),
     button('Save a backup', async () => {
       const done = await handOver(`mood-journal-backup-${dateText()}.json`, 'application/json', makeBackup(getJournal()), true);

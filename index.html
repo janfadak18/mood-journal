@@ -5,8 +5,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <!-- A safety rule: the browser may only load from, or connect to, this app's own address. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <!-- A safety rule: the browser may only connect to this app's own address and its Supabase database. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://jwlnysasqhuqlpnvlcup.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>Mood Journal</title>
   <!-- How the app looks once it's on the Home Screen -->
@@ -30,9 +30,12 @@
   </header>
 
   <main>
+    <!-- WELCOME: only shown to new people -->
+    <div id="welcome" hidden></div>
+
     <!-- SCREEN 1: the journal form -->
     <form id="journal" novalidate>
-      <section id="install" hidden>
+      <section class="install" hidden>
         <h2>Add this to your Home Screen first</h2>
         <p>In Safari, tap Share, then Add to Home Screen. Open the app from there before you start, because entries saved in Safari won't move across.</p>
       </section>
@@ -59,7 +62,7 @@
 
       <section>
         <label for="notes">Notes</label>
-        <textarea id="notes" rows="5" placeholder="Anything you'd like to remember"></textarea>
+        <textarea id="notes" rows="5" maxlength="20000" placeholder="Anything you'd like to remember"></textarea>
       </section>
 
       <section class="when">

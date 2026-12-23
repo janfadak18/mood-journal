@@ -2,15 +2,15 @@
 // so the app opens without internet. It never touches your journal entries.
 
 // Change this number every time you publish. That's how phones know there's an update.
-const VERSION = 1;
+const VERSION = 2;
 
 const PREFIX = 'mood-journal-';
 const CACHE = PREFIX + VERSION;
 const FILES = [
   './', 'style.css', 'manifest.webmanifest',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
-  'js/app.js', 'js/backup.js', 'js/bell.js', 'js/calendar.js', 'js/charts.js', 'js/helpers.js',
-  'js/meditate.js', 'js/reminders.js', 'js/settings.js', 'js/stats.js', 'js/storage.js',
+  'js/account.js', 'js/app.js', 'js/backup.js', 'js/bell.js', 'js/calendar.js', 'js/charts.js', 'js/cloud.js', 'js/files.js', 'js/helpers.js',
+  'js/meditate.js', 'js/reminders.js', 'js/secret.js', 'js/settings.js', 'js/stats.js', 'js/storage.js', 'js/sync.js',
 ];
 
 // New version: fetch every file. If even one fails, the old version stays in use.
@@ -33,7 +33,8 @@ self.addEventListener('activate', (event) => {
 
 // Use the saved copy first, and the internet only for anything not saved.
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
+  // Leave conversations with the cloud alone: only this app's own files are ever kept.
+  if (event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     return (await cache.match(event.request, { ignoreSearch: true })) ?? fetch(event.request);

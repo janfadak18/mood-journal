@@ -127,8 +127,10 @@ th, td { text-align: left; padding: .4rem 0; border-bottom: 1px solid var(--line
 .sessions li { display: flex; justify-content: space-between; align-items: center; padding: .5rem 0; border-bottom: 1px solid var(--line); }
 .sessions li:last-child { border: 0; }
 
-#settings section > p { margin: 0 0 .75rem; }
+#settings section > p, #welcome section > p { margin: 0 0 .75rem; }
 #settings section > .after { margin: .75rem 0 0; }
+form.login label { margin-top: .75rem; }
+form.login .primary { margin-top: 1rem; }
 #settings .error { margin: .75rem 0; }
 #settings .add + .primary, #settings .error + .primary { margin-top: .5rem; }
 #settings [type=file] { padding: .5rem; }
@@ -136,8 +138,15 @@ th, td { text-align: left; padding: .4rem 0; border-bottom: 1px solid var(--line
 .backup-note { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: 0 0 .75rem; }
 .backup-note button { flex: none; }
 
-#install { border: 2px solid var(--accent); }
-#install p { margin: 0; }
+.install { border: 2px solid var(--accent); }
+.install p { margin: 0; }
+
+.welcome-intro { margin: 0 0 1rem; font-size: 1.1rem; }
+.secondary { width: 100%; min-height: 52px; border: 1px solid var(--accent); color: var(--accent); font-weight: 600; }
+
+.primary.danger-button { background: var(--danger); color: var(--card); }
+.recovery-key { font: 600 1.15rem/1.6 ui-monospace, Menlo, monospace; text-align: center; background: var(--page); border: 1px solid var(--line); border-radius: 12px; padding: .75rem; user-select: all; -webkit-user-select: all; }
+.key-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: .75rem; }
 
 nav {
   position: fixed; inset: auto 0 0; display: flex; justify-content: center;

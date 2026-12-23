@@ -11,4 +11,16 @@ export function load(name, fallback) {
 
 export function store(name, value) {
   localStorage.setItem('mood.' + name, JSON.stringify(value));
+  if (['entries', 'sessions', 'lists'].includes(name)) listeners.forEach((listener) => listener());
+}
+
+export const remove = (name) => localStorage.removeItem('mood.' + name);
+
+// Lets the sync code know when there is something new to send.
+const listeners = [];
+export const whenJournalSaved = (listener) => listeners.push(listener);
+
+// Used when logging out: takes everything personal off this device.
+export function clearJournal() {
+  for (const name of ['entries', 'sessions', 'lists', 'draft', 'timer', 'sync', 'login', 'recoveryKey', 'pendingKey', 'keyLater', 'lastBackup', 'welcomed']) remove(name);
 }

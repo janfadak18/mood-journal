@@ -15,7 +15,7 @@ function check(ok) {
 }
 
 // Each item is rebuilt from only the parts we expect, so anything odd is left behind.
-function readEntry(e) {
+export function readEntry(e) {
   check(isObject(e) && isText(e.id) && e.id && isDate(e.date) && isTime(e.time));
   check(Number.isInteger(e.mood) && e.mood >= 1 && e.mood <= 10);
   check(Array.isArray(e.emotions) && e.emotions.every(isText) && isText(e.notes));
@@ -27,21 +27,26 @@ function readEntry(e) {
   };
 }
 
-function readSession(s) {
+export function readSession(s) {
   check(isObject(s) && isText(s.id) && s.id && isDate(s.date) && isTime(s.time));
   check(Number.isFinite(s.seconds) && s.seconds >= 0);
   return { id: s.id, date: s.date, time: s.time, seconds: s.seconds };
 }
 
+export function readLists(lists) {
+  check(isObject(lists));
+  const names = (list) => { check(Array.isArray(list) && list.every(isText)); return [...list]; };
+  return { emotions: names(lists.emotions), symptoms: names(lists.symptoms) };
+}
+
 export function readBackup(text) {
   const data = JSON.parse(text);
   check(isObject(data) && data.app === 'mood-journal' && data.version === 1);
-  check(Array.isArray(data.entries) && Array.isArray(data.sessions) && isObject(data.lists));
-  const names = (list) => { check(Array.isArray(list) && list.every(isText)); return [...list]; };
+  check(Array.isArray(data.entries) && Array.isArray(data.sessions));
   return {
     entries: data.entries.map(readEntry),
     sessions: data.sessions.map(readSession),
-    lists: { emotions: names(data.lists.emotions), symptoms: names(data.lists.symptoms) },
+    lists: readLists(data.lists),
   };
 }
 

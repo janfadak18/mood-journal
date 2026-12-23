@@ -5,6 +5,7 @@ import { monthGrid } from './calendar.js';
 import { average, averageMood, averageSleep, between, dailyMoods, oneDecimal, symptomDays, weeklyMoods, weekStart } from './stats.js';
 import { countBars, moodLine, numbersTable, weekBars } from './charts.js';
 import { drawMeditate, reloadSessions, setUpMeditation } from './meditate.js';
+import { drawWelcomeInto, needsKey, setUpAccount } from './account.js';
 import { backupIsDue, drawSettings, setUpSettings } from './settings.js';
 
 const $ = (selector) => document.querySelector(selector); // shortcut: find something on the page
@@ -455,6 +456,21 @@ function journalTitle() {
   return `For ${asDate(entry.date).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' })}`;
 }
 
+// Only for new people: anyone with a login or a journal on this device skips it.
+const isNew = () => !load('welcomed', false) && !load('login', null)
+  && load('entries', null) === null && load('sessions', null) === null;
+
+function drawWelcome() {
+  const box = $('#welcome');
+  drawWelcomeInto(box, (message) => {
+    try { store('welcomed', true); } catch { /* they will just see this page again */ }
+    box.replaceChildren();
+    showScreen('journal');
+    if (message) showMessage(message);
+  });
+  if (!$('.install').hidden) box.prepend($('.install').cloneNode(true)); // iPhone Safari: install first
+}
+
 function showScreen(name) {
   screen = name;
   if (name === 'history' || name === 'calendar') listScreen = name;
@@ -464,7 +480,11 @@ function showScreen(name) {
   $('#trends').hidden = name !== 'trends';
   $('#meditate').hidden = name !== 'meditate';
   $('#settings').hidden = name !== 'settings';
-  $('#screen-title').textContent = { journal: journalTitle(), history: 'Entries', calendar: 'Calendar', trends: 'Trends', meditate: 'Meditate', settings: 'Settings' }[name];
+  $('#welcome').hidden = name !== 'welcome';
+  // Nothing else to visit until they have chosen. Get support stays available.
+  $('nav').hidden = name === 'welcome';
+  $('#open-settings').hidden = name === 'welcome';
+  $('#screen-title').textContent = { journal: journalTitle(), history: 'Entries', calendar: 'Calendar', trends: 'Trends', meditate: 'Meditate', settings: 'Settings', welcome: 'Welcome' }[name];
   document.querySelectorAll('[data-screen]').forEach((b) => {
     if (b.dataset.screen === name) b.setAttribute('aria-current', 'page');
     else b.removeAttribute('aria-current');
@@ -531,22 +551,31 @@ function start() {
     lastWidth = innerWidth;
   });
 
+  // Someone else changed the saved journal (a restore or a sync), so read it again.
+  const journalChanged = () => {
+    entries = load('entries', []);
+    lists = load('lists', STARTING_LISTS);
+    reloadSessions();
+    drawPicker('emotions');
+    drawPicker('symptoms');
+    if (screen !== 'settings') drawScreen();
+  };
   setUpSettings({
     tell: showMessage,
     getJournal: () => ({ entries: load('entries', []), sessions: load('sessions', []), lists: load('lists', STARTING_LISTS) }),
-    journalChanged: () => {
-      entries = load('entries', []);
-      lists = load('lists', STARTING_LISTS);
-      reloadSessions();
-      drawPicker('emotions');
-      drawPicker('symptoms');
-    },
+    journalChanged,
   });
   drawJournal();
-  showScreen('journal');
-  setUpMeditation(showMessage);
+  setUpAccount({ tell: showMessage, journalChanged });
   // navigator.standalone is false in iPhone Safari and true when opened from the Home Screen.
-  $('#install').hidden = !(navigator.standalone === false && navigator.maxTouchPoints > 0);
+  $('.install').hidden = !(navigator.standalone === false && navigator.maxTouchPoints > 0);
+  if (isNew() || (needsKey() && !load('keyLater', false))) {
+    drawWelcome();
+    showScreen('welcome');
+  } else {
+    showScreen('journal');
+  }
+  setUpMeditation(showMessage);
   // Ask the browser not to clear the journal if the device runs low on space.
   navigator.storage?.persist?.().catch(() => {});
 }
